@@ -10,12 +10,3 @@ A warm, modern boutique pet store website built with vanilla HTML, CSS, and Java
 - **Pet Match Quiz**: 3-step interactive questionnaire recommending tailored products with one-click add to bag.
 - **Wishlist**: Save and filter favorite essentials.
 
-## Running Locally
-
-Start any static file server from the project root:
-
-```bash
-python -m http.server 8091
-```
-
-Then open `http://localhost:8091` in your browser.
