@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paws — Curated Essentials for Happy Pets</title>
+  <meta name="description" content="Paws is a modern boutique pet store offering vet-approved treats, orthopedic beds, natural toys, and gentle grooming essentials for dogs, cats, and small pets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    Free carbon-neutral shipping on orders over $50 • Use code <strong>PAWS15</strong> for 15% off your first box
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Paws Home">
+        <span class="brand-logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="7" cy="8.5" r="2.2" />
+            <circle cx="12" cy="6.2" r="2.2" />
+            <circle cx="17" cy="8.5" r="2.2" />
+            <circle cx="4.8" cy="13.2" r="1.9" />
+            <path d="M12 11.2c-3.4 0-6 2.5-6 5.4 0 1.8 1.4 3.1 3.2 3.1 1.1 0 1.9-.5 2.8-.5s1.7.5 2.8.5c1.8 0 3.2-1.3 3.2-3.1 0-2.9-2.6-5.4-6-5.4z"/>
+          </svg>
+        </span>
+        <span>paws</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <button class="nav-link" data-jump-pet="dogs">Dogs</button>
+        <button class="nav-link" data-jump-pet="cats">Cats</button>
+        <button class="nav-link" data-jump-pet="small">Small Pets</button>
+        <a href="#quiz">Pet Match Quiz</a>
+        <a href="#standards">Our Standards</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-icon" id="searchToggleBtn" aria-label="Toggle product search" title="Search products">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="btn-icon" id="wishlistFilterBtn" aria-label="Filter saved items" title="Saved items">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count hidden" id="wishlistCountBadge">0</span>
+        </button>
+
+        <button class="btn-icon" id="cartOpenBtn" aria-label="Open shopping bag" title="Shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge-count hidden" id="cartCountBadge">0</span>
+        </button>
+
+        <button class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="container">
+        <form class="search-form" id="searchForm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search treats, orthopedic beds, catnip, leashes..." aria-label="Search products" />
+          <button type="button" class="btn btn-sm btn-secondary" id="clearSearchBtn">Clear</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+      <button class="nav-link" style="text-align:left" data-jump-pet="dogs">Shop Dogs</button>
+      <button class="nav-link" style="text-align:left" data-jump-pet="cats">Shop Cats</button>
+      <button class="nav-link" style="text-align:left" data-jump-pet="small">Shop Small Pets</button>
+      <a href="#quiz">Pet Match Quiz</a>
+      <a href="#standards">Our Standards</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Thoughtful Pet Essentials • Vet-Reviewed</span>
+          <h1 class="hero-title">Wholesome goods for <em>every wag, purr,</em> and hop.</h1>
+          <p class="hero-subtitle">
+            Paws curates small-batch nutrition, washable linen bedding, and natural play essentials crafted without plastic fillers or harsh synthetics.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalog" class="btn btn-primary">Shop Best Sellers</a>
+            <a href="#quiz" class="btn btn-secondary">Take the 30s Pet Quiz</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">✓</span>
+              <span>30-Day Happy Tail Guarantee</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">♥</span>
+              <span>1% Donated to Local Shelters</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-card">
+            <img src="assets/images/hero-pets.jpg" alt="Happy Golden Retriever and ginger tabby cat lounging on an oatmeal pet bed" />
+            <div class="hero-floating-card">
+              <div class="floating-rating">
+                <span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span>
+                <div>
+                  <strong style="font-size:0.9rem; display:block;">4.9 / 5.0 Rated</strong>
+                  <span style="font-size:0.78rem; color:var(--ink-secondary);">12,400+ happy pet parents</span>
+                </div>
+              </div>
+              <button class="btn btn-sm btn-sage" data-quick-view="paws-03">View Bed</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Pet Category -->
+    <section class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Browse by Companion</span>
+            <h2 class="section-title">Shop for your best friend</h2>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="resetFiltersTopBtn">View All Products</button>
+        </div>
+
+        <div class="category-grid">
+          <button class="category-card" data-category-card="dogs">
+            <div class="category-thumb">
+              <img src="assets/images/product-dog-treats.jpg" alt="Dog treats and ceramic bowl" />
+            </div>
+            <div class="category-meta">
+              <h3>Dogs & Puppies</h3>
+              <p>Baked biscuits, rope leashes & orthopedic beds</p>
+            </div>
+          </button>
+
+          <button class="category-card" data-category-card="cats">
+            <div class="category-thumb">
+              <img src="assets/images/product-cat-cave.jpg" alt="Merino wool cat cave and toys" />
+            </div>
+            <div class="category-meta">
+              <h3>Cats & Kittens</h3>
+              <p>Merino wool caves, organic catnip & feather wands</p>
+            </div>
+          </button>
+
+          <button class="category-card" data-category-card="small">
+            <div class="category-thumb">
+              <img src="assets/images/product-small-pets.jpg" alt="Small pet hay tunnel and wooden chews" />
+            </div>
+            <div class="category-meta">
+              <h3>Small Pets</h3>
+              <p>Edible timothy tunnels, beechwood chews & crocks</p>
+            </div>
+          </button>
+
+          <button class="category-card" data-category-card="grooming">
+            <div class="category-thumb">
+              <img src="assets/images/product-orthopedic-bed.jpg" alt="Washable linen lounge and botanical care" />
+            </div>
+            <div class="category-meta">
+              <h3>Care & Wellness</h3>
+              <p>Botanical oat shampoos, salmon oil & linen throws</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Curated Shelf</span>
+            <h2 class="section-title">Paws Best Sellers</h2>
+            <p class="section-desc" id="catalogStatusText">Showing all 12 handcrafted essentials.</p>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-pills" role="tablist" aria-label="Filter by pet type">
+            <button class="pill-btn active" data-pet-filter="all">All Pets</button>
+            <button class="pill-btn" data-pet-filter="dogs">Dogs</button>
+            <button class="pill-btn" data-pet-filter="cats">Cats</button>
+            <button class="pill-btn" data-pet-filter="small">Small Pets</button>
+          </div>
+
+          <div class="filter-right">
+            <select class="select-control" id="categoryFilter" aria-label="Filter by product category">
+              <option value="all">All Categories</option>
+              <option value="food">Food & Treats</option>
+              <option value="beds">Beds & Gear</option>
+              <option value="toys">Toys & Enrichment</option>
+              <option value="grooming">Grooming & Care</option>
+            </select>
+
+            <select class="select-control" id="sortSelect" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pet Match Quiz -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="quiz-box">
+          <div>
+            <span class="section-eyebrow">Personalized Pick</span>
+            <h2 class="section-title">Not sure where to start?</h2>
+            <p class="section-desc">
+              Answer 3 quick questions about your companion and we’ll build a tailored mini-pack of Paws favorites ready to add to your bag.
+            </p>
+            <ul style="margin: 20px 0 0; padding-left: 18px; color: var(--ink-secondary); display: grid; gap: 8px; font-size: 0.94rem;">
+              <li>Tailored for dogs, cats, or small companions</li>
+              <li>Matches energy level and daily care priorities</li>
+              <li>Instant recommendations with one-click add to bag</li>
+            </ul>
+          </div>
+
+          <div class="quiz-card" id="quizContainer">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Care Standards -->
+    <section class="section" id="standards" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">The Paws Standard</span>
+            <h2 class="section-title">Made with ingredients you recognize</h2>
+          </div>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Vet-Reviewed Formulas</h3>
+            <p>Every treat, supplement, and botanical wash is vetted by board-certified veterinary nutritionists for clean, gentle daily care.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+            <h3>Honest, Natural Materials</h3>
+            <p>Belgian linen, New Zealand merino wool, FSC beechwood, and lead-free ceramics—designed to last and look warm in your home.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <h3>1% for Paws Shelters</h3>
+            <p>Every order funds bedding, bowls, and nutritious meals for independent foster networks and community rescue shelters.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Community Love</span>
+            <h2 class="section-title">Approved by picky tails & whiskers</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" style="padding-top: 16px;">
+      <div class="container">
+        <div class="newsletter-banner">
+          <div>
+            <h2>Join the Paws Club &amp; get 15% off</h2>
+            <p>Receive seasonal wellness guides, small-batch treat drops, and your instant welcome code.</p>
+          </div>
+          <div>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" id="newsletterEmail" placeholder="you@example.com" required aria-label="Email address" />
+              <button type="submit" class="btn btn-primary">Claim 15% Off</button>
+            </form>
+            <div class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand-logo" style="margin-bottom: 12px;">
+            <span class="brand-logo-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="7" cy="8.5" r="2.2" />
+                <circle cx="12" cy="6.2" r="2.2" />
+                <circle cx="17" cy="8.5" r="2.2" />
+                <circle cx="4.8" cy="13.2" r="1.9" />
+                <path d="M12 11.2c-3.4 0-6 2.5-6 5.4 0 1.8 1.4 3.1 3.2 3.1 1.1 0 1.9-.5 2.8-.5s1.7.5 2.8.5c1.8 0 3.2-1.3 3.2-3.1 0-2.9-2.6-5.4-6-5.4z"/>
+              </svg>
+            </span>
+            <span>paws</span>
+          </a>
+          <p style="color: var(--ink-secondary); font-size: 0.92rem; max-width: 300px; margin: 0;">
+            Thoughtful, sustainable pet essentials designed for the comfort of your animals and the warmth of your home.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#catalog" data-jump-pet="dogs">Dogs &amp; Puppies</a></li>
+            <li><a href="#catalog" data-jump-pet="cats">Cats &amp; Kittens</a></li>
+            <li><a href="#catalog" data-jump-pet="small">Small Companions</a></li>
+            <li><a href="#quiz">Pet Match Quiz</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Care &amp; Support</h4>
+          <ul>
+            <li><a href="#standards">Ingredient Standards</a></li>
+            <li><a href="#standards">30-Day Guarantee</a></li>
+            <li><a href="#catalog">Shipping &amp; Returns</a></li>
+            <li><a href="#top">hello@pawspetstore.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visit Our Studio</h4>
+          <ul>
+            <li>742 Maplewood Ave</li>
+            <li>Portland, OR 97205</li>
+            <li>Tue–Sun: 9am – 6pm</li>
+            <li>Leashed pups always welcome</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Paws Pet Store. Crafted with care.</span>
+        <span>Use code <strong>PAWS15</strong> at checkout for 15% off.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h2>Your Bag (<span id="drawerCount">0</span>)</h2>
+      <button class="btn-icon" id="cartCloseBtn" aria-label="Close bag">✕</button>
+    </div>
+
+    <div class="shipping-meter">
+      <div id="shippingMeterText">Add $50.00 more for free shipping</div>
+      <div class="meter-track">
+        <div class="meter-fill" id="shippingMeterFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItemsContainer">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <div class="drawer-footer">
+      <form class="promo-row" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Promo code (try PAWS15)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-sm btn-secondary">Apply</button>
+      </form>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <div class="summary-row" id="discountRow" style="display:none; color: var(--accent-sage); font-weight: 600;">
+        <span>Discount (PAWS15)</span>
+        <span id="cartDiscount">-$0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span id="cartShipping">$6.00</span>
+      </div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+
+      <button class="btn btn-primary" id="openCheckoutBtn" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="qvCloseBtn" aria-label="Close product details">✕</button>
+      <div id="quickViewBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card" style="width: min(560px, 100%);">
+      <button class="modal-close" id="checkoutCloseBtn" aria-label="Close checkout">✕</button>
+      <div id="checkoutBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
